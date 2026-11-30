@@ -85,6 +85,8 @@ jobs:
           echo "Schede con un indirizzo loro: $SCHEDE"
           test "$SCHEDE" -ge 2500
           test -s pubblica/programma.js
+          test -s pubblica/dati-base/base.json
+          test -s pubblica/dati-base/persone-1.json
           test -s pubblica/sitemap.xml
           test -s pubblica/preview.jpg
           test -s pubblica/favicon.ico

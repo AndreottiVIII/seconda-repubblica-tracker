@@ -32,8 +32,33 @@ import unicodedata
 
 import testo_statico
 
-INDIRIZZO = 'https://secondarepubblica.it'
 SITO = 'Seconda Repubblica Tracker'
+
+# Il dominio sta qui, in un punto solo. Il predefinito e' quello di oggi; per
+# costruire il sito su un altro indirizzo basta la variabile d'ambiente DOMINIO
+# (per esempio DOMINIO=nuovo-nome.it, senza https:// e senza barra finale). Da
+# qui escono i canonici, la mappa del sito, og:url, i dati strutturati,
+# robots.txt e il controllo del dominio negli script della scrivania
+# (modello.html: %%DOMINIO%% e %%DOMINIO_RE%%, sostituiti da dominio_nel_modello).
+DOMINIO_PREDEFINITO = 'secondarepubblica.it'
+DOMINIO = (os.environ.get('DOMINIO') or DOMINIO_PREDEFINITO).strip().lower()
+if not re.fullmatch(r'[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+', DOMINIO):
+    raise SystemExit("DOMINIO non e' un nome di dominio (niente https://, niente barre): %r" % DOMINIO)
+INDIRIZZO = 'https://' + DOMINIO
+
+# Modalita' "vecchio indirizzo": con NOINDEX=1 ogni pagina HTML porta
+# <meta name="robots" content="noindex"> e Google non la tiene nell'indice.
+# Il resto non cambia (robots.txt resta aperto: se vietasse la lettura, Google
+# non vedrebbe nemmeno il noindex). Spenta se la variabile manca o e' 0.
+NOINDEX = (os.environ.get('NOINDEX') or '').strip().lower() in ('1', 'true', 'si', 'yes')
+
+
+def dominio_nel_modello(testo):
+    """Il dominio dentro il modello: il nome e la sua forma per le espressioni
+    regolari (modello.html, contatore e consenso Analytics)."""
+    return (testo.replace('%%DOMINIO_RE%%', DOMINIO.replace('.', '\\.'))
+                 .replace('%%DOMINIO%%', DOMINIO))
+
 
 # Finestre che esistono ma che a chi cerca non servono: strumenti, non
 # contenuti. Hanno la loro pagina, perche' un link deve funzionare, ma Google
@@ -449,7 +474,7 @@ def testa(indirizzo, titolo, descrizione, grafo=None, fuori=False, canonico=True
     e = lambda s: html.escape(s, quote=True)
     url = INDIRIZZO + indirizzo
     righe = ['<meta name="description" content="%s">' % e(descrizione)]
-    if fuori:
+    if fuori or NOINDEX:
         righe.append('<meta name="robots" content="noindex">')
     if canonico:
         righe.append('<link rel="canonical" href="%s">' % e(url))
@@ -518,6 +543,99 @@ CAMPI_A_PAROLE = ('el', 'in', 'mn')
 # il giorno dopo le visualizzazioni sono crollate da 444 a 51: meglio non pubblicare.
 PESO_MASSIMO_PROGRAMMA = 2000000
 
+# I dati di partenza (persone, partiti, elezioni...) non stanno nel programma:
+# sono file JSON a parte in dati-base/, che il programma scarica appena parte.
+# Per ogni file di dati vale un limite piu' basso di quello di Google, e come
+# per il programma la costruzione si ferma se un file lo supera. Le persone, che
+# da sole pesano piu' di un file, si dividono a pezzi di circa PESO_PEZZO_PERSONE
+# byte, cosi' c'e' molto margine per crescere.
+CARTELLA_DATI_BASE = 'dati-base'
+PESO_MASSIMO_DATI_BASE = 1500000
+PESO_PEZZO_PERSONE = 600000
+
+
+def codice_caricamento(file_dati):
+    """Il pezzo di programma che scarica i dati di partenza e poi fa partire la
+    scrivania (avvia). Il file unico da disco non lo usa: li' i dati stanno dentro.
+
+    Se un file non arriva (rete, blocco, file mancante) la scrivania non parte e si
+    mostra il testo vero della pagina, quello scritto nell'HTML per chi non esegue il
+    programma: mai una schermata d'errore finta, ne' uno schermo vuoto. Un errore
+    dentro avvia(), invece, si rilancia a parte: finisce in window.onerror come
+    prima (e per chi non ha toccato niente resta il testo, vedi schermataBlu)."""
+    pezzi = [x[2] for x in file_dati]
+    return """
+/* ---------- i dati di partenza ----------
+   Non stanno nel programma (pagine_statiche.py, dividi_programma): sono file
+   JSON a parte. [base, pezzo delle persone, pezzo delle persone, ...] */
+const DATI_DI_PARTENZA = %s;
+function caricaDatiDiPartenza(){
+  const prendi = u => fetch(RADICE_SITO + u).then(r => r.ok ? r.json() : Promise.reject(r.status));
+  return Promise.all(DATI_DI_PARTENZA.map(prendi)).then(parti => {
+    const d = parti[0];
+    d.persone = [].concat.apply([], parti.slice(1));
+    return d;
+  });
+}
+function avviaProgramma(){
+  let caricamento;
+  try { caricamento = caricaDatiDiPartenza(); } catch (e) { caricamento = Promise.reject(e); }
+  caricamento.then(d => {
+    try { avvia(d); } catch (e) { setTimeout(() => { throw e; }); }
+  }, () => { mostraTesto(); });
+}
+""" % json.dumps(pezzi, separators=(',', ':'))
+
+
+def dividi_programma(programma, impronta):
+    """Toglie i dati dal programma. Restituisce (programma nuovo, file), con file
+    = [(percorso, testo, percorso con ?v=impronta)]. Il programma nuovo e' lo stesso
+    di prima, ma la parte dopo 'const DATI = ...' sta dentro avvia(DATI), che parte
+    quando i file di dati sono arrivati. Controlla che i dati ricomposti dai file
+    siano identici, parola per parola, a quelli che stavano nel programma."""
+    inizio = programma.index('const DATI = ') + len('const DATI = ')
+    dati_originali, fine = json.JSONDecoder().raw_decode(programma, inizio)
+    if programma[fine] != ';':
+        raise SystemExit('Non trovo la fine dei dati nel programma.')
+    originale = json.dumps(dati_originali, ensure_ascii=False, separators=(',', ':'))
+    if programma[inizio:fine] != originale:
+        raise SystemExit('I dati nel programma non si rileggono uguali: non posso dividerli.')
+
+    base = dict(dati_originali)
+    persone = base['persone']
+    base['persone'] = []
+    pezzi, corrente, peso = [], [], 0
+    for p in persone:
+        t = len(json.dumps(p, ensure_ascii=False, separators=(',', ':')).encode('utf-8')) + 1
+        if corrente and peso + t > PESO_PEZZO_PERSONE:
+            pezzi.append(corrente)
+            corrente, peso = [], 0
+        corrente.append(p)
+        peso += t
+    if corrente:
+        pezzi.append(corrente)
+
+    file = []
+    contenuti = [('base', base)] + [('persone-%d' % (i + 1), x) for i, x in enumerate(pezzi)]
+    for nome, parte in contenuti:
+        testo = json.dumps(parte, ensure_ascii=False, separators=(',', ':'))
+        percorso = '%s/%s.json' % (CARTELLA_DATI_BASE, nome)
+        file.append((percorso, testo, '%s?v=%s' % (percorso, impronta(testo))))
+
+    # La prova: ricomporre come fa il browser (stesso ordine delle chiavi, persone
+    # una dietro l'altra) e riavere esattamente i dati di prima.
+    ricomposti = json.loads(file[0][1])
+    ricomposti['persone'] = [p for _, t, _ in file[1:] for p in json.loads(t)]
+    if json.dumps(ricomposti, ensure_ascii=False, separators=(',', ':')) != originale:
+        raise SystemExit('I dati ricomposti dai file non sono uguali a quelli del programma.')
+
+    nuovo = (programma[:inizio - len('const DATI = ')]
+             + codice_caricamento(file)
+             + 'function avvia(DATI){'
+             + programma[fine + 1:].rstrip('\n')
+             + '\n}\navviaProgramma();\n')
+    return nuovo, file
+
 
 def costruisci(scheletro, dati, descrizione_casa, versione, cartella_sito, uscita):
     """scheletro: la pagina con dati, colofone e versione gia' al loro posto, e
@@ -583,16 +701,26 @@ def costruisci(scheletro, dati, descrizione_casa, versione, cartella_sito, uscit
             {'percorsi': percorsi, 'titoli': titoli},
             ensure_ascii=False, separators=(',', ':')), 1)
 
+    impronta = lambda s: hashlib.sha1(s.encode('utf-8')).hexdigest()[:10]
+
+    # I dati di partenza escono dal programma e vanno in file JSON a parte.
+    # Il programma pesava 1,9 MB, quasi tutto dati, e il limite di Google e' 2.
+    programma, file_dati = dividi_programma(programma, impronta)
+
     # Il richiamo ai due file comuni cambia quando cambia il loro contenuto:
     # anche una correzione fatta in giornata arriva subito a chi ha gia' in
-    # memoria la copia vecchia.
-    impronta = lambda s: hashlib.sha1(s.encode('utf-8')).hexdigest()[:10]
+    # memoria la copia vecchia. I file di dati hanno l'impronta nell'indirizzo
+    # che il programma richiama, quindi se cambiano loro cambia anche il programma.
     # le icone incorporate (data:) servono solo al file da disco: nelle pagine
     # pubblicate confondono Google, che resta col mappamondo grigio
     involucro = re.sub(r'<link rel="icon"[^>]*href="data:[^>]*>\n?', '', involucro)
     involucro = (involucro
                  .replace('<!--%%STILE%%-->',
-                          '<link rel="stylesheet" href="/stile.css?v=%s">' % impronta(stile))
+                          # i dati di partenza si chiedono subito, mentre il browser
+                          # scarica ancora il programma: senza, partirebbero dopo
+                          ''.join('<link rel="preload" href="/%s" as="fetch" crossorigin>\n' % x[2]
+                                  for x in file_dati)
+                          + '<link rel="stylesheet" href="/stile.css?v=%s">' % impronta(stile))
                  .replace('<!--%%PROGRAMMA%%-->',
                           '<script>var RADICE = "/";</script>\n'
                           '<script src="/programma.js?v=%s"></script>' % impronta(programma)))
@@ -699,6 +827,12 @@ def costruisci(scheletro, dati, descrizione_casa, versione, cartella_sito, uscit
                     nomi.setdefault(vs, {}).setdefault(scelta, []).append(per_ci[pid])
         for vs, voti in nomi.items():
             scrivi('fiducie/%s.json' % vs, json.dumps(voti, separators=(',', ':')))
+    for nome, testo, _ in file_dati:
+        peso_dati = len(testo.encode('utf-8'))
+        if peso_dati > PESO_MASSIMO_DATI_BASE:
+            raise SystemExit("%s pesa %d byte, oltre %d: Google lo leggerebbe a meta'."
+                             % (nome, peso_dati, PESO_MASSIMO_DATI_BASE))
+        scrivi(nome, testo)
     scrivi('stile.css', stile)
     peso = len(programma.encode('utf-8'))
     if peso > PESO_MASSIMO_PROGRAMMA:

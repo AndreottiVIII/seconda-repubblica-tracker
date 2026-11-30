@@ -712,7 +712,9 @@ def main():
         print('  (data/spread.json assente: niente schermata dello spread)')
 
     dati['__INDIRIZZI__'] = None
-    modello = open(MODELLO, encoding='utf-8').read()
+    # il dominio (variabile d'ambiente DOMINIO, vedi pagine_statiche.py) entra nel modello
+    # prima dell'impronta, cosi' la versione cambia se cambia l'indirizzo
+    modello = pagine_statiche.dominio_nel_modello(open(MODELLO, encoding='utf-8').read())
     corpo = json.dumps(dati, ensure_ascii=False, separators=(',', ':'))
 
     # La versione e' un'impronta del contenuto, non un orario: cosi' cambia

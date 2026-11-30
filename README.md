@@ -63,6 +63,29 @@ ancora. Senza `--fresco` le risposte restano in cache dodici ore.
 | `novita.py` | dice al lavoro notturno se è cambiato qualcosa di vero |
 | `verifica_viventi.py` | chiede conto ai registri di chi risulta vivo |
 
+## Il peso dei file e l'indirizzo del sito
+
+Google legge solo i primi 2 MB di ogni file, quindi in `pubblica/` il
+programma (`programma.js`) non porta i dati: stanno in `dati-base/` (un file
+`base.json` e le persone a pezzi), che il programma scarica appena parte. Se un
+file non arriva resta il testo vero della pagina. La costruzione si ferma se
+`programma.js` supera 2.000.000 byte o un file di `dati-base/` supera 1.500.000
+(limiti in `pagine_statiche.py`, da non alzare). Il file unico `sito/index.html`
+ha ancora i dati dentro.
+
+Due variabili d'ambiente, entrambe lette da `pagine_statiche.py`:
+
+- `DOMINIO`, il dominio del sito senza `https://` (predefinito
+  `secondarepubblica.it`): canonici, mappa del sito, `robots.txt`, dati
+  strutturati e controllo del dominio per i contatori escono da qui;
+- `NOINDEX=1`, la modalità «vecchio indirizzo»: ogni pagina HTML porta
+  `<meta name="robots" content="noindex">` (spenta se la variabile manca).
+
+```bash
+DOMINIO=nuovo-nome.it python scripts/genera_sito.py
+NOINDEX=1 python scripts/genera_sito.py
+```
+
 ## Le reti di sicurezza
 
 - Istantanee dei registri versionate in `data/registri/`: se un endpoint tace,

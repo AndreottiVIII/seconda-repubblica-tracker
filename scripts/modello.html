@@ -271,7 +271,7 @@ button.p95:active{border-color:var(--ombra) var(--luce) var(--luce) var(--ombra)
      solo sul dominio del sito, non su github.io ne' dal disco. -->
 <script>
 (function(){
-  var codice = {'secondarepubblica.it': 'secondarepubblica'}[location.hostname];
+  var codice = {'%%DOMINIO%%': 'secondarepubblica'}[location.hostname];
   if (!codice) return;
   var s = document.createElement('script');
   s.async = true;
@@ -284,13 +284,13 @@ button.p95:active{border-color:var(--ombra) var(--luce) var(--luce) var(--ombra)
      (stessa evidenza ai due pulsanti; chiudere senza scegliere = niente conteggio).
      La scelta resta nel browser (localStorage 'sr-cookie'); la finestra "Il metodo"
      spiega tutto e ha il pulsante per cambiarla (window.srCookie()). Fuori da
-     secondarepubblica.it (github.io, disco, anteprime) niente avviso e niente
+     %%DOMINIO%% (github.io, disco, anteprime) niente avviso e niente
      Analytics; con navigator.webdriver (controlli automatici) niente avviso. -->
 <script>
 (function(){
   'use strict';
   var ID = 'G-LQVBVJSDRM', CHIAVE = 'sr-cookie';
-  var SITO = /(^|\.)secondarepubblica\.it$/.test(location.hostname);
+  var SITO = /(^|\.)%%DOMINIO_RE%%$/.test(location.hostname);
   function leggi(){ try { return localStorage.getItem(CHIAVE); } catch (e) { return null; } }
   function scrivi(v){ try { localStorage.setItem(CHIAVE, v); } catch (e) {} }
   var partito = false;
