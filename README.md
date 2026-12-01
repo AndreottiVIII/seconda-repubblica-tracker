@@ -79,7 +79,8 @@ Due variabili d'ambiente, entrambe lette da `pagine_statiche.py`:
   `secondarepubblica.it`): canonici, mappa del sito, `robots.txt`, dati
   strutturati e controllo del dominio per i contatori escono da qui;
 - `NOINDEX=1`, la modalità «vecchio indirizzo»: ogni pagina HTML porta
-  `<meta name="robots" content="noindex">` (spenta se la variabile manca).
+  `<meta name="robots" content="noindex">`, non si scrive `sitemap.xml` e
+  `robots.txt` non la nomina (spenta se la variabile manca o e' vuota).
 
 ```bash
 DOMINIO=nuovo-nome.it python scripts/genera_sito.py

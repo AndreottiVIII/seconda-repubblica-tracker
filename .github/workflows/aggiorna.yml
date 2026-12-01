@@ -37,7 +37,13 @@ jobs:
       - name: Ricostruisci la mappa dei partiti
         run: python scripts/costruisci_mappa_partiti.py
 
+      # DOMINIO e NOINDEX sono variabili del repository (Settings > Variables):
+      # se non esistono arrivano vuote e valgono i predefiniti, cioe'
+      # secondarepubblica.it e noindex spento (pagine_statiche.py).
       - name: Genera il sito
+        env:
+          DOMINIO: ${{ vars.DOMINIO }}
+          NOINDEX: ${{ vars.NOINDEX }}
         run: python scripts/genera_sito.py
 
       # Due passi distinti, e la differenza conta. Il primo e' un controllo
@@ -87,7 +93,10 @@ jobs:
           test -s pubblica/programma.js
           test -s pubblica/dati-base/base.json
           test -s pubblica/dati-base/persone-1.json
-          test -s pubblica/sitemap.xml
+          # con NOINDEX acceso la mappa del sito non si scrive
+          if ! grep -q 'name="robots" content="noindex"' pubblica/index.html; then
+            test -s pubblica/sitemap.xml
+          fi
           test -s pubblica/preview.jpg
           test -s pubblica/favicon.ico
 

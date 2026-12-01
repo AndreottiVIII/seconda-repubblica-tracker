@@ -48,8 +48,9 @@ INDIRIZZO = 'https://' + DOMINIO
 
 # Modalita' "vecchio indirizzo": con NOINDEX=1 ogni pagina HTML porta
 # <meta name="robots" content="noindex"> e Google non la tiene nell'indice.
-# Il resto non cambia (robots.txt resta aperto: se vietasse la lettura, Google
-# non vedrebbe nemmeno il noindex). Spenta se la variabile manca o e' 0.
+# Il resto non cambia, tranne che non si scrive sitemap.xml e robots.txt non la
+# nomina; robots.txt resta aperto: se vietasse la lettura, Google non vedrebbe
+# nemmeno il noindex. Spenta se la variabile manca, e' vuota o e' 0.
 NOINDEX = (os.environ.get('NOINDEX') or '').strip().lower() in ('1', 'true', 'si', 'yes')
 
 
@@ -558,31 +559,51 @@ def codice_caricamento(file_dati):
     """Il pezzo di programma che scarica i dati di partenza e poi fa partire la
     scrivania (avvia). Il file unico da disco non lo usa: li' i dati stanno dentro.
 
-    Se un file non arriva (rete, blocco, file mancante) la scrivania non parte e si
-    mostra il testo vero della pagina, quello scritto nell'HTML per chi non esegue il
-    programma: mai una schermata d'errore finta, ne' uno schermo vuoto. Un errore
-    dentro avvia(), invece, si rilancia a parte: finisce in window.onerror come
-    prima (e per chi non ha toccato niente resta il testo, vedi schermataBlu)."""
+    Se un file non arriva (rete, blocco, file mancante, richiesta appesa) la scrivania
+    non parte e si mostra il testo vero della pagina, quello scritto nell'HTML per chi
+    non esegue il programma: mai una schermata d'errore finta, ne' uno schermo vuoto.
+    Ogni file ha un solo nuovo tentativo, e tutto deve finire entro TEMPO_MASSIMO_DATI
+    (una richiesta appesa non lascia la pagina vuota per sempre). Se i pezzi arrivati
+    non sono quelli dichiarati in base.json (programma in cache e dati di un altro giro)
+    si mostra il testo invece di partire con dati incompleti. Un errore dentro avvia(),
+    invece, si rilancia a parte: finisce in window.onerror come prima (e per chi non ha
+    toccato niente resta il testo, vedi schermataBlu)."""
     pezzi = [x[2] for x in file_dati]
     return """
 /* ---------- i dati di partenza ----------
    Non stanno nel programma (pagine_statiche.py, dividi_programma): sono file
    JSON a parte. [base, pezzo delle persone, pezzo delle persone, ...] */
 const DATI_DI_PARTENZA = %s;
-function caricaDatiDiPartenza(){
-  const prendi = u => fetch(RADICE_SITO + u).then(r => r.ok ? r.json() : Promise.reject(r.status));
+const TEMPO_MASSIMO_DATI = 10000;
+function caricaDatiDiPartenza(controllo){
+  const tenta = u => fetch(RADICE_SITO + u, controllo ? {signal: controllo.signal} : {})
+    .then(r => r.ok ? r.json() : Promise.reject(r.status));
+  // un solo nuovo tentativo per file, e solo se il tempo massimo non e' scaduto
+  const prendi = u => tenta(u).catch(e =>
+    (controllo && controllo.signal.aborted) ? Promise.reject(e) : tenta(u));
   return Promise.all(DATI_DI_PARTENZA.map(prendi)).then(parti => {
     const d = parti[0];
+    // base.json dice quanti pezzi di persone devono esserci
+    if (!d || d._pezzi !== parti.length - 1) throw new Error('pezzi dei dati diversi dal previsto');
+    delete d._pezzi;
     d.persone = [].concat.apply([], parti.slice(1));
     return d;
   });
 }
 function avviaProgramma(){
+  const controllo = window.AbortController ? new AbortController() : null;
+  let timer = null;
+  const scaduto = new Promise((ok, no) => {
+    timer = setTimeout(() => { if (controllo) controllo.abort(); no(new Error('tempo scaduto')); },
+                       TEMPO_MASSIMO_DATI);
+  });
   let caricamento;
-  try { caricamento = caricaDatiDiPartenza(); } catch (e) { caricamento = Promise.reject(e); }
+  try { caricamento = Promise.race([caricaDatiDiPartenza(controllo), scaduto]); }
+  catch (e) { caricamento = Promise.reject(e); }
   caricamento.then(d => {
+    clearTimeout(timer);
     try { avvia(d); } catch (e) { setTimeout(() => { throw e; }); }
-  }, () => { mostraTesto(); });
+  }, () => { clearTimeout(timer); mostraTesto(); });
 }
 """ % json.dumps(pezzi, separators=(',', ':'))
 
@@ -615,6 +636,9 @@ def dividi_programma(programma, impronta):
     if corrente:
         pezzi.append(corrente)
 
+    # base.json dice quanti pezzi di persone ci sono: il programma parte solo se
+    # ne sono arrivati esattamente quelli (altrimenti mostra il testo della pagina)
+    base['_pezzi'] = len(pezzi)
     file = []
     contenuti = [('base', base)] + [('persone-%d' % (i + 1), x) for i, x in enumerate(pezzi)]
     for nome, parte in contenuti:
@@ -625,6 +649,8 @@ def dividi_programma(programma, impronta):
     # La prova: ricomporre come fa il browser (stesso ordine delle chiavi, persone
     # una dietro l'altra) e riavere esattamente i dati di prima.
     ricomposti = json.loads(file[0][1])
+    if ricomposti.pop('_pezzi') != len(file) - 1:
+        raise SystemExit('base.json dichiara un numero di pezzi sbagliato.')
     ricomposti['persone'] = [p for _, t, _ in file[1:] for p in json.loads(t)]
     if json.dumps(ricomposti, ensure_ascii=False, separators=(',', ':')) != originale:
         raise SystemExit('I dati ricomposti dai file non sono uguali a quelli del programma.')
@@ -846,10 +872,15 @@ def costruisci(scheletro, dati, descrizione_casa, versione, cartella_sito, uscit
     # cambia solo quando cambia il testo la usa per decidere cosa rileggere.
     voci = ['  <url><loc>%s%s</loc><lastmod>%s</lastmod></url>' % (
         INDIRIZZO, html.escape(x), date[x][1]) for x in mappa]
-    scrivi('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n'
-           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-           + '\n'.join(voci) + '\n</urlset>\n')
-    scrivi('robots.txt', 'User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\n' % INDIRIZZO)
+    # In modalita' NOINDEX niente mappa: dire a Google "ecco le pagine" e insieme
+    # "non tenerle" e' contraddittorio. robots.txt resta aperto, senza la riga Sitemap.
+    if NOINDEX:
+        scrivi('robots.txt', 'User-agent: *\nAllow: /\n')
+    else:
+        scrivi('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n'
+               '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+               + '\n'.join(voci) + '\n</urlset>\n')
+        scrivi('robots.txt', 'User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\n' % INDIRIZZO)
 
     # Quello che sta solo nella cartella del sito: l'icona e l'immagine per le
     # anteprime quando il link gira.
