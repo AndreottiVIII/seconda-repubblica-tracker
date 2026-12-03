@@ -1,5 +1,5 @@
 {
- "generato": "2026-11-19",
+ "generato": "2026-12-03",
  "eta_massima_credibile": 106,
  "persone": [
   {
@@ -4825,8 +4825,8 @@
    "cognome": "Trione",
    "nascita": "1940-02-11",
    "prec_nascita": "giorno",
-   "morte": null,
-   "prec_morte": null,
+   "morte": "2026-11-22",
+   "prec_morte": "giorno",
    "foto": "http://commons.wikimedia.org/wiki/Special:FilePath/Aldo%20Trione.jpg",
    "wikipedia": "https://it.wikipedia.org/wiki/Aldo_Trione",
    "gruppi_per_mandato": {
@@ -4864,7 +4864,7 @@
    "id_camera": "39160",
    "gruppo_eletto": "PROGRESSISTI - FEDERATIVO",
    "registro_muto": "Camera dei deputati",
-   "stato": "vivente",
+   "stato": "deceduto",
    "non_eletto": false,
    "hall_of_fame": false
   },
@@ -10875,7 +10875,7 @@
    "prec_nascita": "giorno",
    "morte": null,
    "prec_morte": null,
-   "foto": null,
+   "foto": "http://commons.wikimedia.org/wiki/Special:FilePath/Angela%20Maraventano%20Senato.jpg",
    "wikipedia": "https://it.wikipedia.org/wiki/Angela_Maraventano",
    "gruppi_per_mandato": {
     "XVI": [
@@ -14497,7 +14497,7 @@
    "prec_nascita": "giorno",
    "morte": null,
    "prec_morte": null,
-   "foto": null,
+   "foto": "http://commons.wikimedia.org/wiki/Special:FilePath/Anna%20Maria%20Mancuso%20senato.jpg",
    "wikipedia": "https://it.wikipedia.org/wiki/Anna_Maria_Mancuso",
    "gruppi_per_mandato": {
     "XVI": [
@@ -25396,7 +25396,7 @@
    "cognome": "Gironda Veraldi",
    "nascita": "1926-07-21",
    "prec_nascita": "giorno",
-   "morte": "2016-01-12",
+   "morte": "2016-01-11",
    "prec_morte": "giorno",
    "foto": "http://commons.wikimedia.org/wiki/Special:FilePath/Aurelio%20Gironda%20Veraldi%20XIV.jpg",
    "wikipedia": "https://it.wikipedia.org/wiki/Aurelio_Gironda_Veraldi",
@@ -25434,7 +25434,6 @@
    },
    "id_camera": "300331",
    "gruppo_eletto": "ALLEANZA NAZIONALE",
-   "fonte_morte": "Camera dei deputati",
    "stato": "deceduto",
    "non_eletto": false,
    "hall_of_fame": false
@@ -26925,7 +26924,6 @@
    },
    "id_camera": "300268",
    "gruppo_eletto": "FORZA ITALIA",
-   "fonte_morte": "Camera dei deputati",
    "stato": "deceduto",
    "non_eletto": false,
    "hall_of_fame": false
@@ -33676,7 +33674,6 @@
    },
    "id_camera": "50307",
    "gruppo_eletto": "LEGA NORD PADANIA",
-   "fonte_morte": "Camera dei deputati",
    "stato": "deceduto",
    "non_eletto": false,
    "hall_of_fame": false
@@ -54337,7 +54334,6 @@
    },
    "id_camera": "302110",
    "gruppo_eletto": "ALLEANZA NAZIONALE",
-   "fonte_morte": "Camera dei deputati",
    "stato": "deceduto",
    "non_eletto": false,
    "hall_of_fame": false
@@ -69882,7 +69878,6 @@
    },
    "gruppo_eletto": "Lega Nord",
    "id_senato": "http://dati.senato.it/senatore/936",
-   "fonte_morte": "Senato",
    "stato": "deceduto",
    "non_eletto": false,
    "hall_of_fame": false
@@ -80105,7 +80100,6 @@
     "XV": "Piemonte"
    },
    "id_senato": "http://dati.senato.it/senatore/1643",
-   "fonte_morte": "Senato",
    "stato": "deceduto",
    "non_eletto": false,
    "hall_of_fame": false
@@ -82260,7 +82254,11 @@
     "deputato della Repubblica Italiana"
    ],
    "partiti": [
-    "Partito Democratico"
+    "Azione",
+    "Democratici di Sinistra",
+    "Federazione Laburista",
+    "Partito Democratico",
+    "Partito Socialista Italiano"
    ],
    "genere": "M",
    "mandato": {
@@ -83137,7 +83135,7 @@
    "prec_nascita": "giorno",
    "morte": null,
    "prec_morte": null,
-   "foto": null,
+   "foto": "http://commons.wikimedia.org/wiki/Special:FilePath/Gianpiero%20De%20Toni%20XVI.jpg",
    "wikipedia": "https://it.wikipedia.org/wiki/Gianpiero_De_Toni",
    "gruppi_per_mandato": {
     "XVI": [
@@ -86911,7 +86909,7 @@
    "cognome": "Vido",
    "nascita": "1941-04-01",
    "prec_nascita": "giorno",
-   "morte": "2018-12-05",
+   "morte": "2018-12-08",
    "prec_morte": "giorno",
    "foto": "http://commons.wikimedia.org/wiki/Special:FilePath/Giorgio%20Vido%20XII.jpg",
    "wikipedia": "https://it.wikipedia.org/wiki/Giorgio_Vido",
@@ -86965,7 +86963,6 @@
    },
    "id_camera": "39280",
    "gruppo_eletto": "LEGA NORD",
-   "fonte_morte": "Camera dei deputati",
    "stato": "deceduto",
    "non_eletto": false,
    "hall_of_fame": false
@@ -94904,8 +94901,8 @@
    "cognome": "Amato",
    "nascita": "1941-10-31",
    "prec_nascita": "giorno",
-   "morte": null,
-   "prec_morte": null,
+   "morte": "2026-11-12",
+   "prec_morte": "giorno",
    "foto": "http://commons.wikimedia.org/wiki/Special:FilePath/Giuseppe%20Amato%20XIV.jpg",
    "wikipedia": "https://it.wikipedia.org/wiki/Giuseppe_Amato_(politico)",
    "gruppi_per_mandato": {
@@ -94973,7 +94970,7 @@
    "id_camera": "50280",
    "gruppo_eletto": "FORZA ITALIA",
    "registro_muto": "Camera dei deputati",
-   "stato": "vivente",
+   "stato": "deceduto",
    "non_eletto": false,
    "hall_of_fame": false
   },
@@ -95666,7 +95663,7 @@
    "prec_nascita": "giorno",
    "morte": null,
    "prec_morte": null,
-   "foto": null,
+   "foto": "http://commons.wikimedia.org/wiki/Special:FilePath/Giuseppe%20Caforio%20XVI.jpg",
    "wikipedia": "https://it.wikipedia.org/wiki/Giuseppe_Caforio",
    "gruppi_per_mandato": {
     "XV": [
@@ -103139,8 +103136,8 @@
    "cognome": "Labate",
    "nascita": "1947-01-18",
    "prec_nascita": "giorno",
-   "morte": null,
-   "prec_morte": null,
+   "morte": "2026-11-17",
+   "prec_morte": "giorno",
    "foto": "http://commons.wikimedia.org/wiki/Special:FilePath/Grazia%20Labate%20XIII.jpg",
    "wikipedia": "https://it.wikipedia.org/wiki/Grazia_Labate",
    "gruppi_per_mandato": {
@@ -103207,7 +103204,7 @@
    "id_camera": "50156",
    "gruppo_eletto": "DEMOCRATICI DI SINISTRA - L'ULIVO",
    "registro_muto": "Camera dei deputati",
-   "stato": "vivente",
+   "stato": "deceduto",
    "non_eletto": false,
    "hall_of_fame": false
   },
@@ -114645,7 +114642,7 @@
    "prec_nascita": "giorno",
    "morte": null,
    "prec_morte": null,
-   "foto": null,
+   "foto": "http://commons.wikimedia.org/wiki/Special:FilePath/Luca%20Marcora%20XV.jpg",
    "wikipedia": "https://it.wikipedia.org/wiki/Luca_Marcora",
    "gruppi_per_mandato": {
     "XIV": [
@@ -117670,7 +117667,6 @@
    },
    "id_camera": "37390",
    "gruppo_eletto": "ALLEANZA NAZIONALE",
-   "fonte_morte": "Camera dei deputati",
    "stato": "deceduto",
    "non_eletto": false,
    "hall_of_fame": false
@@ -129155,7 +129151,7 @@
    "prec_nascita": "giorno",
    "morte": null,
    "prec_morte": null,
-   "foto": null,
+   "foto": "http://commons.wikimedia.org/wiki/Special:FilePath/Maria%20Giuseppa%20Castiglione%20senato.jpg",
    "wikipedia": "https://it.wikipedia.org/wiki/Maria_Giuseppa_Castiglione",
    "gruppi_per_mandato": {
     "XVI": [
@@ -134513,7 +134509,6 @@
    },
    "id_camera": "38120",
    "gruppo_eletto": "PARTITO POPOLARE ITALIANO",
-   "fonte_morte": "Camera dei deputati",
    "stato": "deceduto",
    "non_eletto": false,
    "hall_of_fame": false
@@ -136415,7 +136410,6 @@
    },
    "gruppo_eletto": "FI",
    "id_senato": "http://dati.senato.it/senatore/139",
-   "fonte_morte": "Senato",
    "stato": "deceduto",
    "non_eletto": false,
    "hall_of_fame": false
@@ -139063,7 +139057,6 @@
    },
    "gruppo_eletto": "Lega Nord",
    "id_senato": "http://dati.senato.it/senatore/2526",
-   "fonte_morte": "Senato",
    "stato": "deceduto",
    "non_eletto": false,
    "hall_of_fame": false
@@ -151830,6 +151823,9 @@
     "deputato della Repubblica Italiana"
    ],
    "partiti": [
+    "Democratici di Sinistra",
+    "Partito Comunista Italiano",
+    "Partito Democratico della Sinistra",
     "Partito dei Comunisti Italiani"
    ],
    "genere": "M",
@@ -153439,8 +153435,8 @@
    "cognome": "Goisis",
    "nascita": "1946-06-08",
    "prec_nascita": "giorno",
-   "morte": null,
-   "prec_morte": null,
+   "morte": "2026-11-25",
+   "prec_morte": "giorno",
    "foto": null,
    "wikipedia": "https://it.wikipedia.org/wiki/Paola_Goisis",
    "gruppi_per_mandato": {
@@ -153520,7 +153516,7 @@
    "id_camera": "301581",
    "gruppo_eletto": "LEGA NORD PADANIA",
    "registro_muto": "Camera dei deputati",
-   "stato": "vivente",
+   "stato": "deceduto",
    "non_eletto": false,
    "hall_of_fame": false
   },
@@ -186604,7 +186600,7 @@
    "prec_nascita": "giorno",
    "morte": null,
    "prec_morte": null,
-   "foto": null,
+   "foto": "http://commons.wikimedia.org/wiki/Special:FilePath/Silvestro%20Ladu%20senato.jpg",
    "wikipedia": "https://it.wikipedia.org/wiki/Silvestro_Ladu",
    "gruppi_per_mandato": {
     "XVI": [
@@ -196840,7 +196836,7 @@
    "prec_nascita": "giorno",
    "morte": null,
    "prec_morte": null,
-   "foto": "http://commons.wikimedia.org/wiki/Special:FilePath/Vincenzo%20De%20Luca%202020%20%28cropped%29.jpg",
+   "foto": "http://commons.wikimedia.org/wiki/Special:FilePath/Vincenzo%20De%20Luca%20al%20Presidio%20Cavallino%20del%20Santobono%20%28Cropped%29.jpg",
    "wikipedia": "https://it.wikipedia.org/wiki/Vincenzo_De_Luca",
    "gruppi_per_mandato": {
     "XIV": [
