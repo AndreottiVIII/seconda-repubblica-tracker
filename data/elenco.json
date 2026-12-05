@@ -1,5 +1,5 @@
 {
- "generato": "2026-12-03",
+ "generato": "2026-12-05",
  "eta_massima_credibile": 106,
  "persone": [
   {
@@ -22378,8 +22378,8 @@
    "cognome": "Potenza",
    "nascita": "1935-03-22",
    "prec_nascita": "giorno",
-   "morte": null,
-   "prec_morte": null,
+   "morte": "2026-12-01",
+   "prec_morte": "giorno",
    "foto": null,
    "wikipedia": "https://it.wikipedia.org/wiki/Antonio_Potenza",
    "gruppi_per_mandato": {
@@ -22433,7 +22433,7 @@
    "id_camera": "300457",
    "gruppo_eletto": "MARGHERITA, DL-L'ULIVO",
    "registro_muto": "Camera dei deputati",
-   "stato": "vivente",
+   "stato": "deceduto",
    "non_eletto": false,
    "hall_of_fame": false
   },
