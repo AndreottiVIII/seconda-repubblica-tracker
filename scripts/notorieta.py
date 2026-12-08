@@ -21,7 +21,7 @@ ELENCO = os.path.join(QUI, 'data', 'elenco.json')
 USCITA = os.path.join(QUI, 'data', 'notorieta.json')
 API = ('https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/'
        'it.wikipedia/all-access/user/%s/monthly/%s/%s')
-AGENTE = 'SecondaRepubblicaTracker/1.0 (https://secondarepubblica.it)'
+AGENTE = 'SecondaRepubblicaTracker/1.0 (https://secondarepubblica.net)'
 
 
 def visite(titolo, da, a):

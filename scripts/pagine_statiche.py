@@ -40,7 +40,7 @@ SITO = 'Seconda Repubblica Tracker'
 # qui escono i canonici, la mappa del sito, og:url, i dati strutturati,
 # robots.txt e il controllo del dominio negli script della scrivania
 # (modello.html: %%DOMINIO%% e %%DOMINIO_RE%%, sostituiti da dominio_nel_modello).
-DOMINIO_PREDEFINITO = 'secondarepubblica.it'
+DOMINIO_PREDEFINITO = 'secondarepubblica.net'
 DOMINIO = (os.environ.get('DOMINIO') or DOMINIO_PREDEFINITO).strip().lower()
 if not re.fullmatch(r'[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+', DOMINIO):
     raise SystemExit("DOMINIO non e' un nome di dominio (niente https://, niente barre): %r" % DOMINIO)

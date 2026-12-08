@@ -33,7 +33,7 @@ sys.path.insert(0, QUI)
 ELENCO = os.path.join(QUI, '..', 'data', 'elenco.json')
 GREZZO = os.path.join(QUI, '..', 'data', 'cache', 'interventi_camera_grezzi.json')
 USCITA = os.path.join(QUI, '..', 'data', 'interventi_camera.json')
-UA = {'User-Agent': 'SecondaRepubblicaTracker/0.1 (https://secondarepubblica.it)'}
+UA = {'User-Agent': 'SecondaRepubblicaTracker/0.1 (https://secondarepubblica.net)'}
 PAUSA = 1.0
 
 PAGINA_LEG = {

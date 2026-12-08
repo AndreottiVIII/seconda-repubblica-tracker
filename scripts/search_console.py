@@ -20,12 +20,13 @@ from google.auth.transport.requests import AuthorizedSession
 
 QUI = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CHIAVE = os.path.join(QUI, 'segreti', 'chiave-search-console.json')
-PROPRIETA = 'sc-domain:secondarepubblica.it'
+# Dall'8/12/2026 il sito vive su secondarepubblica.net; il vecchio .it ha il
+# noindex. SITO=secondarepubblica.it per leggere la proprieta' vecchia.
+SITO = os.environ.get('SITO') or 'secondarepubblica.net'
+PROPRIETA = 'sc-domain:' + SITO
 API = 'https://searchconsole.googleapis.com'
-PAGINE = ['https://secondarepubblica.it/',
-          'https://secondarepubblica.it/onorevole/silvio-berlusconi/',
-          'https://secondarepubblica.it/onorevole/roberto-salerno/',
-          'https://secondarepubblica.it/governi/']
+PAGINE = ['https://%s%s' % (SITO, p) for p in
+          ('/', '/onorevole/silvio-berlusconi/', '/onorevole/roberto-salerno/', '/governi/')]
 
 
 def sessione():

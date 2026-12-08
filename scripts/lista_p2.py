@@ -31,7 +31,7 @@ VOCE = re.compile(r'\*\s*(.*?)\[\[([^\]|]+)(?:\|[^\]]*)?\]\]\s*(?:,\s*detto[^(]*
 
 def chiedi(parametri):
     url = API + urllib.parse.urlencode(dict(parametri, format='json', formatversion=2))
-    req = urllib.request.Request(url, headers={'User-Agent': 'SecondaRepubblicaTracker/0.1 (https://secondarepubblica.it)'})
+    req = urllib.request.Request(url, headers={'User-Agent': 'SecondaRepubblicaTracker/0.1 (https://secondarepubblica.net)'})
     return json.load(urllib.request.urlopen(req, timeout=60))
 
 
