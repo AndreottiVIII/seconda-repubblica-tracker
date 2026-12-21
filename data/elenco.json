@@ -1,5 +1,5 @@
 {
- "generato": "2026-12-05",
+ "generato": "2026-12-21",
  "eta_massima_credibile": 106,
  "persone": [
   {
@@ -53038,8 +53038,8 @@
    "cognome": "Salvato",
    "nascita": "1941-06-30",
    "prec_nascita": "giorno",
-   "morte": null,
-   "prec_morte": null,
+   "morte": "2026-12-19",
+   "prec_morte": "giorno",
    "foto": "http://commons.wikimedia.org/wiki/Special:FilePath/Ersilia%20Salvato.jpg",
    "wikipedia": "https://it.wikipedia.org/wiki/Ersilia_Salvato",
    "gruppi_per_mandato": {
@@ -53105,7 +53105,7 @@
    "gruppo_eletto": "Rif.Com.-Progr.",
    "registro_muto": "Senato",
    "id_senato": "http://dati.senato.it/senatore/2142",
-   "stato": "vivente",
+   "stato": "deceduto",
    "non_eletto": false,
    "hall_of_fame": false
   },
@@ -57008,8 +57008,7 @@
     "XV"
    ],
    "cariche": [
-    "deputato della Repubblica Italiana",
-    "presidente della Camera dei deputati"
+    "deputato della Repubblica Italiana"
    ],
    "partiti": [
     "Partito Comunista Italiano",
@@ -68890,7 +68889,7 @@
    "cognome": "Angioni",
    "nascita": "1933-08-25",
    "prec_nascita": "giorno",
-   "morte": "2025-10-29",
+   "morte": "2025-10-28",
    "prec_morte": "giorno",
    "foto": "http://commons.wikimedia.org/wiki/Special:FilePath/Franco%20Angioni%20deputato.jpg",
    "wikipedia": "https://it.wikipedia.org/wiki/Franco_Angioni",
@@ -79732,8 +79731,7 @@
    "cariche": [
     "deputato della Repubblica Italiana",
     "ministro degli esteri della Repubblica Italiana",
-    "vicepresidente del Consiglio dei ministri della Repubblica Italiana",
-    "presidente della Camera dei deputati"
+    "vicepresidente del Consiglio dei ministri della Repubblica Italiana"
    ],
    "partiti": [
     "Alleanza Nazionale",
@@ -117069,8 +117067,7 @@
     "XV"
    ],
    "cariche": [
-    "deputato della Repubblica Italiana",
-    "presidente della Camera dei deputati"
+    "deputato della Repubblica Italiana"
    ],
    "partiti": [
     "Democratici di Sinistra",
@@ -141063,8 +141060,8 @@
    "prec_nascita": "giorno",
    "morte": "2004-03-05",
    "prec_morte": "giorno",
-   "foto": null,
-   "wikipedia": null,
+   "foto": "http://commons.wikimedia.org/wiki/Special:FilePath/Maurizio%20Menegon%20XII.jpg",
+   "wikipedia": "https://it.wikipedia.org/wiki/Maurizio_Menegon",
    "gruppi_per_mandato": {
     "XII": [
      {
@@ -141105,7 +141102,6 @@
    },
    "id_camera": "37650",
    "gruppo_eletto": "LEGA NORD",
-   "fonte_morte": "Camera dei deputati",
    "stato": "deceduto",
    "non_eletto": false,
    "hall_of_fame": false
@@ -157493,7 +157489,7 @@
    "morte": null,
    "prec_morte": null,
    "foto": null,
-   "wikipedia": null,
+   "wikipedia": "https://it.wikipedia.org/wiki/Paolo_Rubino",
    "gruppi_per_mandato": {
     "XIII": [
      {
@@ -159413,8 +159409,7 @@
     "XVI"
    ],
    "cariche": [
-    "deputato della Repubblica Italiana",
-    "presidente della Camera dei deputati"
+    "deputato della Repubblica Italiana"
    ],
    "partiti": [
     "Centristi per l'Europa",
