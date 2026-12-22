@@ -1,5 +1,5 @@
 {
- "generato": "2026-12-21",
+ "generato": "2026-12-22",
  "eta_massima_credibile": 106,
  "persone": [
   {
@@ -30598,8 +30598,8 @@
    "cognome": "Scognamiglio Pasini",
    "nascita": "1944-11-27",
    "prec_nascita": "giorno",
-   "morte": null,
-   "prec_morte": null,
+   "morte": "2026-12-21",
+   "prec_morte": "giorno",
    "foto": "http://commons.wikimedia.org/wiki/Special:FilePath/Carlo%20Scognamiglio.jpg",
    "wikipedia": "https://it.wikipedia.org/wiki/Carlo_Scognamiglio",
    "gruppi_per_mandato": {
@@ -30685,7 +30685,7 @@
    "gruppo_eletto": "FI",
    "registro_muto": "Senato",
    "id_senato": "http://dati.senato.it/senatore/2226",
-   "stato": "vivente",
+   "stato": "deceduto",
    "non_eletto": false,
    "hall_of_fame": false
   },
